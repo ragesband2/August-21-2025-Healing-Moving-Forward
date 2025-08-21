@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing & Moving Forward</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5dc;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #8b4513;
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .steps-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .step-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .step-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        .step-text {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .summary-container {
+            background-color: #e6e6fa;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .summary-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .summary-text {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #ff4500;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Steps to Healing & Moving Forward</h1>
+    
+    <ul class="steps-list">
+        <li class="step-item" data-summary="Acknowledge your feelings without judgment. It's normal to feel pain after a breakup, but holding onto resentment only hurts you. Allow yourself to grieve while remembering that healing takes time and patience.">
+            <div class="step-text">1. Acknowledge Your Feelings</div>
+        </li>
+        
+        <li class="step-item" data-summary="Establish clear boundaries with your ex. This means limiting contact, unfollowing on social media, and creating physical distance. Boundaries protect your emotional space and allow you to heal without interference.">
+            <div class="step-text">2. Set Healthy Boundaries</div>
+        </li>
+        
+        <li class="step-item" data-summary="Focus on self-discovery and personal growth. Use this time to rediscover your interests, set new goals, and invest in activities that bring you joy. Building a strong sense of self makes future relationships healthier.">
+            <div class="step-text">3. Invest in Self-Care</div>
+        </li>
+        
+        <li class="step-item" data-summary="Surround yourself with supportive friends and family. Lean on those who uplift you and avoid negative influences. Social connection helps reduce isolation and provides perspective during difficult times.">
+            <div class="step-text">4. Build Supportive Relationships</div>
+        </li>
+        
+        <li class="step-item" data-summary="Practice forgiveness - not for them, but for yourself. Holding grudges consumes energy that could be used for healing. Forgiveness releases the emotional burden and allows you to move forward with peace.">
+            <div class="step-text">5. Practice Forgiveness</div>
+        </li>
+        
+        <li class="step-item" data-summary="Create new positive experiences. Try new hobbies, travel to new places, or volunteer. New experiences build confidence and create happy memories that replace painful ones from the past.">
+            <div class="step-text">6. Create New Memories</div>
+        </li>
+        
+        <li class="step-item" data-summary="Be patient with your healing process. There's no timeline for healing - everyone moves at their own pace. Trust that with time and effort, the pain will lessen and you'll regain your strength.">
+            <div class="step-text">7. Be Patient with Yourself</div>
+        </li>
+        
+        <li class="step-item" data-summary="When ready, consider dating again with intention. Look for someone who respects your values and treats you with kindness. Avoid rebound relationships and take time to know someone before committing.">
+            <div class="step-text">8. Date with Intention</div>
+        </li>
+        
+        <li class="step-item" data-summary="Learn from the experience without blaming yourself. Every relationship teaches us something about love, communication, and our needs. Use these lessons to make better choices in the future.">
+            <div class="step-text">9. Learn and Grow</div>
+        </li>
+        
+        <li class="step-item" data-summary="Embrace the future with hope and optimism. Your past doesn't define your future. Each day is a new opportunity to create happiness and find meaningful connections that align with your values.">
+            <div class="step-text">10. Embrace New Beginnings</div>
+        </li>
+    </ul>
+    
+    <div id="summary-display"></div>
+    
+    <footer>Click on any step to learn more and hear encouraging words</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const stepItems = document.querySelectorAll('.step-item');
+            const summaryDisplay = document.getElementById('summary-display');
+            
+            // Initialize speech synthesis
+            const synth = window.speechSynthesis;
+            
+            stepItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const summaryText = this.getAttribute('data-summary');
+                    
+                    // Display summary
+                    summaryDisplay.innerHTML = `
+                        <div class="summary-container">
+                            <div class="summary-title">Encouragement:</div>
+                            <div class="summary-text">${summaryText}</div>
+                            <span class="voice-indicator"></span>
+                        </div>
+                    `;
+                    
+                    // Read summary aloud
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(summaryText);
+                        
+                        // Configure voice settings
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1;
+                        utterance.volume = 1;
+                        
+                        // Find an appropriate English voice
+                        const voices = synth.getVoices();
+                        const englishVoice = voices.find(voice => 
+                            voice.lang.includes('en') && !voice.name.includes('Google')
+                        ) || voices[0];
+                        
+                        utterance.voice = englishVoice;
+                        
+                        // Cancel previous speech and speak
+                        synth.cancel();
+                        synth.speak(utterance);
+                    } else {
+                        alert('Sorry, your browser does not support text-to-speech functionality.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
